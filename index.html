@@ -82,7 +82,7 @@ html,body{margin:0;height:100%;background:#0a0618;overflow:hidden;touch-action:n
 'use strict';
 // ====================== SPRÅK ======================
 const TXT={
-no:{shopT:'Magibutikken',shopS:'Veksle inn edelsteinene dine i ny magi!',buy:'Kjøp',owned:'Kjøpt ✓',use:'Bruk',inUse:'I bruk ✓',needG:'Virker når du har magihansken (bane 1-3)',slots:'Aktive magier',shopLocked:'🔒 Magibutikken åpner i bane 1-3. Samle og spar edelsteiner til da!',slotInfo:'Du kan ha {0} magier aktive samtidig. Tenk smart og spar!',lvl:'Nivå',up:'Oppgrader',sell:'Ned ett nivå (+{0})',equip:'Aktiver',unequip:'Ta av',full:'Alle plassene er fulle',maxed:'Maks nivå ✓',always:'Alltid aktiv',farm:'Tips: Edelsteinene kommer tilbake når du spiller en bane på nytt.',close:'Lukk',shopBtn:'✨ Magibutikk',
+no:{shopT:'Magibutikken',shopS:'Veksle inn edelsteinene dine i ny magi!',buy:'Kjøp',owned:'Kjøpt ✓',use:'Bruk',inUse:'I bruk ✓',needG:'Virker når du har magihansken (bane 1-3)',slots:'Aktive magier',shopLocked:'🔒 Magibutikken åpner i bane 1-3. Samle og spar edelsteiner til da!',contT:'▶ Trykk på skjermen eller A for å fortsette',contK:'▶ Trykk A / Space / Enter for å fortsette',slotInfo:'Du kan ha {0} magier aktive samtidig. Tenk smart og spar!',lvl:'Nivå',up:'Oppgrader',sell:'Ned ett nivå (+{0})',equip:'Aktiver',unequip:'Ta av',full:'Alle plassene er fulle',maxed:'Maks nivå ✓',always:'Alltid aktiv',farm:'Tips: Edelsteinene kommer tilbake når du spiller en bane på nytt.',close:'Lukk',shopBtn:'✨ Magibutikk',
  canBuy:'✨ Du har nok edelsteiner til ny magi! Åpne Magibutikken med ✨-knappen eller i pausemenyen.',gemsL:'Edelsteiner',elT:'Element for magiskuddene',basic:'Vanlig magi',
  gemN:{c:'Krystall',r:'Rubin',d:'Edelstein'},gemInfo:'Krystall = 1 · Rubin = 5 · Edelstein = 10',
  mg:{blade:['Magisverd','Sverdet pulserer av magi og gjør mer skade. Nivå 2: lengre rekkevidde og elementmagi i sverdet. Nivå 3: sverdbølger!'],magnet:['Edelsteinmagnet','Edelsteiner i nærheten flyr rett til deg.'],shield:['Runeskjold','Et skjold som tar imot ett treff. Lades opp igjen etter 10 sekunder.'],
@@ -114,7 +114,7 @@ no:{shopT:'Magibutikken',shopS:'Veksle inn edelsteinene dine i ny magi!',buy:'Kj
  stars:'Stjerner',coinsL:'Mynter',deaths:'Ganger falt',hearts:'Hjerter',back:'🗺 Til kartet',
  worlds:['Grønnmarka','Krystallgrottene','Skyggeborgen'],bosses:['SLIMKONGEN','FROSTKJEMPEN','SKYGGEDRAGEN'],
  lv:['Første steg','Bekkedalen','Høyfjellet','Kongeveien','Slimkongens slott','Glitrende inngang','Flaggermushula','Den låste porten','Speilsalen','Frostkjempens hall','Borgporten','Lavakjelleren','Nøkkeltårnet','Skyggebroen','Dragens tårn']},
-en:{shopT:'Magic Shop',shopS:'Trade your gems for new magic!',buy:'Buy',owned:'Owned ✓',use:'Use',inUse:'In use ✓',needG:'Works once you have the magic gauntlet (level 1-3)',slots:'Active magic',shopLocked:'🔒 The Magic Shop opens in level 1-3. Collect and save gems until then!',slotInfo:'You can have {0} magics active at once. Think smart and save up!',lvl:'Level',up:'Upgrade',sell:'Down one level (+{0})',equip:'Activate',unequip:'Remove',full:'All slots are full',maxed:'Max level ✓',always:'Always active',farm:'Tip: Gems come back when you replay a level.',close:'Close',shopBtn:'✨ Magic shop',
+en:{shopT:'Magic Shop',shopS:'Trade your gems for new magic!',buy:'Buy',owned:'Owned ✓',use:'Use',inUse:'In use ✓',needG:'Works once you have the magic gauntlet (level 1-3)',slots:'Active magic',shopLocked:'🔒 The Magic Shop opens in level 1-3. Collect and save gems until then!',contT:'▶ Tap the screen or A to continue',contK:'▶ Press A / Space / Enter to continue',slotInfo:'You can have {0} magics active at once. Think smart and save up!',lvl:'Level',up:'Upgrade',sell:'Down one level (+{0})',equip:'Activate',unequip:'Remove',full:'All slots are full',maxed:'Max level ✓',always:'Always active',farm:'Tip: Gems come back when you replay a level.',close:'Close',shopBtn:'✨ Magic shop',
  canBuy:'✨ You have enough gems for new magic! Open the Magic Shop with the ✨ button or from the pause menu.',gemsL:'Gems',elT:'Element for your magic shots',basic:'Basic magic',
  gemN:{c:'Crystal',r:'Ruby',d:'Gemstone'},gemInfo:'Crystal = 1 · Ruby = 5 · Gemstone = 10',
  mg:{blade:['Magic Sword','Your sword pulses with magic and hits harder. Level 2: longer reach and element magic in the blade. Level 3: sword waves!'],magnet:['Gem Magnet','Nearby gems fly straight to you.'],shield:['Rune Shield','A shield that blocks one hit. Recharges after 10 seconds.'],
@@ -389,13 +389,13 @@ document.querySelectorAll('#btns .b').forEach(b=>{
   const up=()=>{keys[k]=false;b.classList.remove('on');};
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
 });
-document.getElementById('bShop').addEventListener('click',()=>{initAudio();if(!shopOpen()){showMsg(t('shopLocked'),240);sfx('buzz');return;}if(state==='play'){state='pause';openShop(closePause);}else if(state==='map')openShop(()=>goMap(mapSel));});
+document.getElementById('bShop').addEventListener('click',()=>{initAudio();if(state==='modal')return;if(!shopOpen()){showMsg(t('shopLocked'),240);sfx('buzz');return;}if(state==='play'){state='pause';openShop(closePause);}else if(state==='map')openShop(()=>goMap(mapSel));});
 document.getElementById('bPause').addEventListener('click',()=>{if(state==='play')openPause();else if(state==='map')titleMenu();});
 document.getElementById('bMute').addEventListener('click',e=>{initAudio();muted=!muted;e.target.textContent=muted?'🔇':'🔊';});
 addEventListener('contextmenu',e=>e.preventDefault());
 let mapPtr=null;
 function cvXY(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*VW/r.width,y:(e.clientY-r.top)*VH/r.height};}
-cv.addEventListener('pointerdown',e=>{initAudio();if(state!=='map')return;const q=cvXY(e);mapPtr={sx:q.x,sy:q.y,cx:mapCam.x,cy:mapCam.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerdown',e=>{initAudio();if(state==='modal'){if(modal&&modal.t>30)closeModal();return;}if(state!=='map')return;const q=cvXY(e);mapPtr={sx:q.x,sy:q.y,cx:mapCam.x,cy:mapCam.y,moved:false};cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!mapPtr||state!=='map')return;const q=cvXY(e),dx=q.x-mapPtr.sx,dy=q.y-mapPtr.sy;
   if(Math.abs(dx)+Math.abs(dy)>6)mapPtr.moved=true;
   if(mapPtr.moved){mapCam.x=clamp(mapPtr.cx-dx,0,MW_*MS-VW);mapCam.y=clamp(mapPtr.cy-dy,0,MH_*MS-VH);mapHold=240;}});
@@ -474,7 +474,7 @@ function setTrack(n){if(n===trackName)return;trackName=n;track=TRACKS[n]||null;m
 function mf(m){return 440*Math.pow(2,(m-69)/12);}
 function musTick(){
   if(!AC||!track)return;
-  if((state!=='play'&&state!=='map')||muted||AC.currentTime<musHold){musNext=Math.max(AC.currentTime,musHold)+0.05;return;}
+  if((state!=='play'&&state!=='map'&&state!=='modal')||muted||AC.currentTime<musHold){musNext=Math.max(AC.currentTime,musHold)+0.05;return;}
   while(musNext<AC.currentTime+0.15){
     const w=musNext-AC.currentTime;
     for(const v of track.voices){const ev=v.ev[musStep%v.total];
@@ -494,6 +494,24 @@ const J_ITEM='G4:1 B4:1 D5:1 G5:1 r:1 E5:1 F#5:1 G5:6',J_CLEAR='C5:1 E5:1 G5:1 C
 
 // ====================== HJELPERE ======================
 function showMsg(text,tm=200){msg={text,t:tm};}
+let modal=null,modalQ=[];
+function showModal(text,icon){
+  if(state!=='play'&&state!=='modal'){showMsg(text,300);return;}
+  if(modal){modalQ.push({text,icon});return;}
+  modal={text,icon,t:0};state='modal';msg=null;keys.left=keys.right=false;
+}
+function closeModal(){modal=null;if(modalQ.length){const n=modalQ.shift();modal={text:n.text,icon:n.icon,t:0};}else state='play';}
+function drawModal(){
+  const m=modal;if(!m)return;const a=Math.min(1,m.t/12);
+  ctx.globalAlpha=a*0.6;R(0,0,VW,VH,'#05030f');ctx.globalAlpha=a;
+  ctx.font='bold 12px system-ui,sans-serif';const lines=wrap(m.text,320),bh=lines.length*16+78,bw=360,bx=(VW-bw)/2,by=(VH-bh)/2-6+(1-a)*10;
+  ctx.save();ctx.shadowColor='#c77dff';ctx.shadowBlur=22;ctx.fillStyle='rgba(18,10,40,0.96)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,14);else ctx.rect(bx,by,bw,bh);ctx.fill();ctx.restore();
+  ctx.strokeStyle='rgba(199,125,255,0.7)';ctx.lineWidth=1.2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,14);else ctx.rect(bx,by,bw,bh);ctx.stroke();
+  ctx.textAlign='center';ctx.font='26px system-ui';ctx.fillText(m.icon||'✨',VW/2,by+34);
+  ctx.font='bold 12px system-ui,sans-serif';ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,VW/2,by+56+i*16));
+  if(m.t>30){ctx.font='bold 10px system-ui,sans-serif';ctx.fillStyle='rgba(255,226,122,'+(0.6+0.4*Math.sin(frames*0.12))+')';ctx.fillText(isTouch?t('contT'):t('contK'),VW/2,by+bh-12);}
+  ctx.globalAlpha=1;
+}
 function hint(text){if(hintCd>0)return;showMsg(text,200);hintCd=300;}
 function puff(x,y,n,col,spd=2,life=25,size=2){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-0.5)*spd*2,vy:(Math.random()-0.7)*spd*2,life:life+Math.random()*10,col,size,g:0.12});}
 function floatText(x,y,text,col='#fff'){parts.push({x,y,vx:0,vy:-0.6,life:60,col,text,g:0});}
@@ -544,7 +562,7 @@ function startLevel(li,fromCp=false){
   state='play';menuEl.style.display='none';showCtl(true);snapCam();msg=null;
   setTrack(['w1','w2','w3'][levelWorld]);
   banner={text:lvName(li),t:170};
-  if(li===0&&!save.done[0]&&!fromCp)showMsg(t('intro'),360);
+  if(li===0&&!save.done[0]&&!fromCp)showModal(t('intro'),'✨');
 }
 function newPlayer(pt){
   P={x:pt.x,y:pt.y,w:12,h:24,vx:0,vy:0,face:1,onGround:false,ball:false,jumps:0,coyote:0,jumpBuf:0,inv:0,hp:save.maxHp,
@@ -650,7 +668,7 @@ function upCost(m,lv){return Math.round(m.cost*[0,1,1.6,2.5][lv]);}
 function curEl(){return ['fire','frost','bolt'].find(e=>(save.equip||[]).includes(e)&&lvl(e))||'basic';}
 function addGem(k){const v=GEMS[k].v;save.gems+=v;save.gemsTotal+=v;sfx(k==='c'?'coin':'star');if(P)floatText(P.x+6,P.y-4,'+'+v,GEMS[k].c1);checkAfford();}
 function nextMagic(){return MAGIC.filter(m=>lvl(m.id)<3).sort((a,b)=>upCost(a,lvl(a.id)+1)-upCost(b,lvl(b.id)+1))[0];}
-function checkAfford(){if(!shopOpen())return;const n=nextMagic();if(!n)return;const k=n.id+(lvl(n.id)+1);if(save.gems>=upCost(n,lvl(n.id)+1)&&!(save.toldK||[]).includes(k)){(save.toldK=save.toldK||[]).push(k);writeSave();showMsg(t('canBuy'),320);jingle('C5:1 E5:1 G5:1 B5:1 C6:4',0.08);}}
+function checkAfford(){if(!shopOpen())return;const n=nextMagic();if(!n)return;const k=n.id+(lvl(n.id)+1);if(save.gems>=upCost(n,lvl(n.id)+1)&&!(save.toldK||[]).includes(k)){(save.toldK=save.toldK||[]).push(k);writeSave();showModal(t('canBuy'),'💎');jingle('C5:1 E5:1 G5:1 B5:1 C6:4',0.08);}}
 function shopOpen(){return save.unlocked>=2||curLevel>=2;}
 function canAfford(){if(!shopOpen())return false;return MAGIC.some(m=>lvl(m.id)<3&&save.gems>=upCost(m,lvl(m.id)+1));}
 function magicCol(b){const m=MAGIC.find(q=>q.id===b.el);return m?m.col:HC[heroId()].magic;}
@@ -728,7 +746,7 @@ function kill(en){
     setTrack('none');jingle(J_BOSS,0.11);
     const it=makeItem('gate',arena.x0+15,arena.y0+13,null);items.push(it);
     setTimeout(()=>{['r','r','r','d'].forEach((k,i)=>setTimeout(()=>addGem(k),i*250));},600);
-    showMsg(t('bossDown',t('bosses')[arena.n-1],arena.n),320);return;
+    setTimeout(()=>showModal(t('bossDown',t('bosses')[arena.n-1],arena.n),'👑'),900);return;
   }
   const r=Math.random();
   if(r<0.1)dropItem('gem',cx,cy,'c');else if(r<0.4&&P.hp<save.maxHp)dropItem('heart',cx,cy);
@@ -865,8 +883,8 @@ function updateItems(){
     switch(it.type){
       case 'coin':case 'gem':addGem(it.kind||'c');break;
       case 'heart':P.hp=Math.min(save.maxHp,P.hp+1);sfx('heal');floatText(it.x,it.y,'+♥','#ff6b7a');break;
-      case 'heartc':save.maxHp++;P.hp=save.maxHp;save.perm.push(starKey(it.id));jingle(J_ITEM,0.09);showMsg(t('heartc',save.maxHp),260);writeSave();break;
-      case 'key':hasKey=true;jingle(J_ITEM,0.09);showMsg(t('key'),220);break;
+      case 'heartc':save.maxHp++;P.hp=save.maxHp;save.perm.push(starKey(it.id));jingle(J_ITEM,0.09);showModal(t('heartc',save.maxHp),'❤️');writeSave();break;
+      case 'key':hasKey=true;jingle(J_ITEM,0.09);showModal(t('key'),'🗝️');break;
       case 'star':
         if(!it.old){save.stars.push(starKey(it.id));writeSave();}
         sfx('star');floatText(it.x+6,it.y,t('star')+(it.old?' '+t('starOld'):''),'#bff6ff');puff(it.x+6,it.y+6,20,'#9ff0ff',2.5,30,2);break;
@@ -878,7 +896,7 @@ function updateItems(){
         if(state==='play')levelClear();continue;
       default:
         has[it.type]=true;writeSave();jingle(J_ITEM,0.09);
-        const u=t(UPG_CH[it.type]);showMsg(t('found',u[0],u[1]),420);puff(it.x+6,it.y+6,30,'#ffe27a',3,40,3);
+        const u=t(UPG_CH[it.type]);showModal(t('found',u[0],u[1]),{sword:'🗡️',boots:'👢',blaster:'✨',ball:'🔮',swim:'🫧'}[it.type]);puff(it.x+6,it.y+6,30,'#ffe27a',3,40,3);
     }
     it.gone=true;
   }
@@ -968,6 +986,7 @@ function update(){
     if(clearT<=0){const go=()=>{if(curLevel===14)winScreen();else goMap(Math.min(14,curLevel+1));};if(canAfford())openShop(go);else go();}
   }else if(state==='map')updateMap();
   else if(state==='pause'){if(pressed('pause')||pressed('enter'))closePause();}
+  else if(state==='modal'){modal.t++;updateParts();if(modal.t>30&&(pressed('jump')||pressed('enter')||pressed('sword')||pressed('shoot')))closeModal();}
   copyPrev();
 }
 let last=performance.now(),acc=0;
@@ -1630,7 +1649,8 @@ function render(){
   }
   ctx.restore();
   if(vignette)ctx.drawImage(vignette,0,0);
-  if(state==='play'||state==='pause'||state==='clear')drawHUD();
+  if(state==='play'||state==='pause'||state==='clear'||state==='modal')drawHUD();
+  if(state==='modal')drawModal();
   if(state==='clear'){
     const a=Math.min(1,(210-clearT)/30);ctx.globalAlpha=a*0.85;R(0,0,VW,VH,'#05070f');ctx.globalAlpha=a;
     ctx.textAlign='center';ctx.font='bold 28px system-ui,sans-serif';ctx.fillStyle='#bff6ff';ctx.fillText(t('clear'),VW/2,110);
@@ -1650,7 +1670,7 @@ let confirmNew=false;
 function titleMenu(){
   state='title';setTrack('none');confirmNew=false;setLabels();
   const hasS=save&&(save.unlocked>0||save.done.length||save.stars.length||save.last>0);
-  const credit='<div class="credit">Wåle Production</div>';
+  const credit='<div class="credit">Wåle Production 2026</div>';
   menu(`<img class="logo" src="logo.png" alt="Echoforge: Legends of Lumina"><p class="sub">${t('sub')}</p>
   ${hasS?`<button class="m" id="mCont">${t('cont',lvName(save.last))}</button><button class="m alt" id="mMap">${t('map')}</button><button class="m alt" id="mHero">${t('changeHero',heroName())}</button>`:''}
   <button class="m ${hasS?'warn':''}" id="mNew">${hasS?t('newg'):t('start')}</button>
@@ -1672,7 +1692,7 @@ function heroSelect(next){
   <div class="heroes">
    <div class="hero kai ${cur==='kai'?'sel':''}" id="hKai" tabindex="0"><img src="hero-kai.jpg" alt="Kai"><b>Kai</b><span>${t('kaiD')}</span><div class="go">${t('pick','Kai')}</div></div>
    <div class="hero lyra ${cur==='lyra'?'sel':''}" id="hLyra" tabindex="0"><img src="hero-lyra.jpg" alt="Lyra"><b>Lyra</b><span>${t('lyraD')}</span><div class="go">${t('pick','Lyra')}</div></div>
-  </div><div class="credit">Wåle Production</div>`,{
+  </div><div class="credit">Wåle Production 2026</div>`,{
     hKai:()=>{save.hero='kai';writeSave();next();},
     hLyra:()=>{save.hero='lyra';writeSave();next();},
   });
@@ -1720,7 +1740,7 @@ function winScreen(){
   state='win';
   menu(`<img class="logo" src="logo.png" alt="" style="width:min(300px,70vw)"><h1>${t('winT')}</h1><p class="sub">${t('winS')}</p>
   <div class="stats">★ ${t('stars')}: <b>${save.stars.length}/45</b><br>◆ ${t('gemsL')}: <b>${save.gemsTotal}</b><br>♥ ${t('hearts')}: <b>${save.maxHp}</b><br>✖ ${t('deaths')}: <b>${save.deaths}</b></div>
-  <button class="m" id="wMap">${t('back')}</button><div class="credit">Wåle Production</div>`,{wMap:()=>goMap(14)});
+  <button class="m" id="wMap">${t('back')}</button><div class="credit">Wåle Production 2026</div>`,{wMap:()=>goMap(14)});
 }
 
 // ====================== OPPSTART ======================
